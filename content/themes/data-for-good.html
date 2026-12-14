@@ -1,231 +1,244 @@
-<p><strong>Theme:</strong> Sheets, Colab, and a clear chart</p>
+<h2>Where the last two sessions left off</h2>
 
-<p>This month’s goal is one public dataset, a few analysis steps, and a result someone else can read. Work in <strong>Google Sheets</strong>. <strong>Google Colab</strong> is the stretch if you want Python instead of a spreadsheet. Prefer one dataset and one clear finding over a sprawling dashboard.</p>
+<p>The session before last introduced the command line: a text window in which you name a folder instead of clicking it. If you were here, you opened a terminal, asked where you were with <code>pwd</code> (short for “print working directory”), listed the files there with <code>ls</code>, and moved between folders with <code>cd</code>. The full notes are the <a href="#/tutorials/terminal">terminal tutorial</a>. The main path this evening stays inside a spreadsheet. The terminal comes back once, later, for the case where you want a data file saved on the computer before you import it.</p>
 
-<p>Use public or made-up practice data only. Do not put patron records or other private library data in a shared sheet or notebook.</p>
+<p>Last session was Google Sheets. A spreadsheet is a grid. Each box is a cell, and a formula is an instruction, beginning with <code>=</code>, that computes a value from other cells. You built a small table, practiced <code>SUM</code>, <code>AVERAGE</code>, and <code>COUNTIF</code>, turned on a filter so you could look at part of the table, and made a chart whose title stated the question the picture answers. Those notes are the <a href="#/tutorials/google-sheets">Google Sheets tutorial</a>. Keep that page open if you want a reminder of a formula. This session assumes you can use those tools, and spends its time on a published dataset: how to bring the file in, how to group the rows, and how to say plainly what the numbers show.</p>
 
-<hr />
+<details class="track">
+  <summary>Step by step — from a blank sheet to one chart</summary>
 
-<h2>Session agenda</h2>
+<h2>1. Open a sheet</h2>
 
-<p>Stay with the group for the Sheets steps, then pick one dataset and work at your own pace. The formula details live in the <a href="#/tutorials/google-sheets">Google Sheets tutorial</a>.</p>
+<p>A “workbook” refers to the currently open Sheets file.</p>
 
 <ol>
-  <li><strong>Open Google Sheets</strong> — A blank spreadsheet at <a href="https://sheets.google.com/" rel="noopener noreferrer" target="_blank">sheets.google.com</a>. Glance at <code>SUM</code>, <code>AVERAGE</code>, and <code>COUNTIF</code> if those are rusty.</li>
-  <li><strong>Pick a dataset</strong> — A small teaching file if you want to learn the moves, or a Massachusetts or federal file if you want a local question. Links are below.</li>
-  <li><strong>Analyze</strong> — Load the CSV, clean the obvious problems, then answer one question with a count, an average, or a group-by.</li>
-  <li><strong>Present</strong> — One chart, a sentence title, labeled axes, a source line, and one insight you say out loud.</li>
+  <li>Go to <a href="https://sheets.google.com/" rel="noopener noreferrer" target="_blank">sheets.google.com</a> and sign in. A free Google account is enough.</li>
+  <li>Create a blank spreadsheet. Name it after the question you are about to ask. A useful name describes the finding you hope to make, for example <code>Life expectancy by continent, 2007</code>. “Untitled spreadsheet” becomes impossible to find once you have three of them.</li>
+  <li>Leave row 1 empty. The import in the next section writes the column names for you. Those names are the header, and every later formula depends on them sitting in the first row and nowhere else.</li>
 </ol>
 
+<p>If <code>AVERAGE</code> or the filter menu feels distant, reopen last session’s practice sheet for a few minutes and run one formula you already understand. A small, familiar sheet is a kinder place to remember the gesture than a file of nearly two thousand rows.</p>
+
 <hr />
 
-<h2>Google Sheets</h2>
+<h2>2. Load a file you can finish in one sitting</h2>
 
-<p>Sheets is the spreadsheet for this session. You need a free Google account. Headers go in row 1, one fact per column, formulas start with <code>=</code>, and the chart sits on a second tab — not on top of the raw dump. Follow-along steps for filters, <code>SUM</code>, <code>AVERAGE</code>, <code>COUNTIF</code>, <code>QUERY</code>, and chart titles are in the <a href="#/tutorials/google-sheets">Sheets tutorial</a>.</p>
+<p>The worked example is the Gapminder table. Gapminder is a project, begun by Hans Rosling and now maintained as an open dataset, that tracks how countries change over time. The extract used in classrooms, and in this tutorial, is a modest one. Each row is a country in a particular year. The columns are:</p>
 
 <ul>
-  <li><strong>File → Import → Upload</strong> for a CSV you downloaded. Choose “Replace current sheet” on a blank file.</li>
-  <li>For a small public CSV, <code>IMPORTDATA</code> pulls it straight into the sheet. If the formula errors, download the file and use Import instead.</li>
-  <li><strong>View → Freeze → 1 row</strong>, then <strong>Data → Create a filter</strong>.</li>
+  <li><code>country</code> — the country name.</li>
+  <li><code>year</code> — the year of the observation. In this file the years step by five, from 1952 through 2007.</li>
+  <li><code>pop</code> — population.</li>
+  <li><code>continent</code> — the continental group Gapminder assigns to that country.</li>
+  <li><code>lifeExp</code> — life expectancy at birth, in years.</li>
+  <li><code>gdpPercap</code> — gross domestic product per person, a rough measure of income.</li>
 </ul>
 
-<pre><code>=IMPORTDATA("https://raw.githubusercontent.com/plotly/datasets/master/gapminderDataFiveYear.csv")
+<p>The rest of the walkthrough refers to these names, so stay with this file until the chart exists. Switching files in the middle makes the later instructions describe columns you do not have.</p>
 
-=COUNTA(A2:A500)
-=AVERAGE(E2:E500)
-=COUNTIF(C2:C500, "Asia")</code></pre>
+<p>The file format is CSV, which stands for comma-separated values: a plain-text table in which commas divide the cells and line breaks divide the rows. Sheets can fetch a CSV from a web address with <code>IMPORTDATA</code>, a function that requests the address and lays the result into the grid, starting at the cell where you typed the formula.</p>
 
-<p>For a group-by without writing every formula: select the data → <strong>Insert → Pivot table</strong>. Put the category in Rows and a count or average in Values. Then <strong>Insert → Chart</strong> on that summary. <code>QUERY</code> does the same job in a formula; the tutorial has an example.</p>
+<ol>
+  <li>Click cell <code>A1</code>.</li>
+  <li>Paste the formula below and press Enter. The grid fills from that cell downward and to the right. Give it a few seconds; the sheet is asking another computer for the file.</li>
+  <li>If the cell shows <code>#N/A</code>, or Sheets reports that it could not fetch the address, download the same CSV in your browser and use <strong>File → Import → Upload</strong>. Choose “Replace current sheet,” so the imported header lands in row 1 of a clean grid.</li>
+  <li>Choose <strong>View → Freeze → 1 row</strong>. Freezing keeps the header visible while you scroll, which matters once the table is longer than the screen. Then choose <strong>Data → Create a filter</strong>. A filter adds a small menu to each header, so you can show only the rows that meet a condition.</li>
+</ol>
+
+<pre><code>=IMPORTDATA("https://raw.githubusercontent.com/plotly/datasets/master/gapminderDataFiveYear.csv")</code></pre>
+
+<p>The story of the numbers, and the other indicators Gapminder publishes, is on <a href="https://www.gapminder.org/data/" rel="noopener noreferrer" target="_blank">Gapminder’s data page</a>. The address in the formula is a raw CSV hosted with the Plotly example datasets, which is why a spreadsheet can request it directly. <code>IMPORTDATA</code> itself is described in <a href="https://support.google.com/docs/answer/3093335" rel="noopener noreferrer" target="_blank">Google’s IMPORTDATA documentation</a>.</p>
+
+<p>When the chart from this file is finished, the teaching sets in the tables further down the page will take the same treatment. Each is small, well documented, and built so that a careful question falls out of it.</p>
 
 <hr />
 
-<h2>Datasets to start from</h2>
+<h2>3. Look before you calculate</h2>
 
-<p>Pick one file. The first group is what courses use to teach the mechanics. The next two are the civic data: Massachusetts, then federal sources you can filter to this state or to Attleboro.</p>
+<p>Inspection is the first act of analysis: you learn the shape of the table before you ask it for a number. A summary of a file you have not looked at will faithfully compute the wrong thing.</p>
+
+<ol>
+  <li>Scroll through the first screen of rows. Row 1 should be the header. The rows beneath it should be countries. If the header appears again halfway down, the file was imported twice, and the second copy should be deleted before any formula runs.</li>
+  <li>Open the filter menu on <code>year</code>. You will see the years in steps of five, from 1952 through 2007. Leave every year checked for now. You are learning the shape of the column, and a filter you set too early will quietly change every later total.</li>
+  <li>Click the <code>lifeExp</code> header and sort the column. Ages should sort in numerical order. If they sort as text, the way a dictionary would — 1, then 10, then 2 — Sheets is storing them as words, and <code>AVERAGE</code> will skip them. In that case, select the column and set its format to Number before you continue.</li>
+  <li>Choose an empty cell to the right of the table, or add a sheet tab named <code>Notes</code>, and count the data rows:</li>
+</ol>
+
+<pre><code>=COUNTA(A2:A)</code></pre>
+
+<p><code>COUNTA</code> counts cells that are not empty. On this file the result is on the order of 1,700 rows: a few dozen countries, observed every five years, over half a century. A result near 1 means the formula is seeing only the header. A result several times too large usually means the import was pasted on top of itself.</p>
+
+<hr />
+
+<h2>4. Answer one question</h2>
+
+<p>A dataset can support many questions. Analysis begins when you choose one and hold to it. The question for this file is: <strong>in 2007, which continent had the highest average life expectancy?</strong></p>
+
+<p>The quantity is an average of <code>lifeExp</code>, in years. Population is a different quantity. A continent with more people is a larger place; it is a separate question whether a person born there tends to live longer. In this particular file the continental groups are also uneven — Oceania, for example, contains only Australia and New Zealand — so a sum of population would describe size, while an average of life expectancy describes the measure the question actually asks about.</p>
+
+<p>The tool for this is a pivot table. A pivot table is a summary sheet built from a larger table: you name a category, and Sheets collapses every row that shares that category into a single line, with a count, a sum, or an average beside it. This collapsing is called a group-by. Last session, <code>COUNTIF</code> and <code>AVERAGE</code> did a group-by for one condition at a time. A pivot table does it for every continent at once.</p>
+
+<ol>
+  <li>Click any cell inside the imported block, so Sheets knows which table you mean.</li>
+  <li>Choose <strong>Insert → Pivot table</strong>, and place the pivot on a new sheet. Google’s account of the feature is the <a href="https://support.google.com/docs/answer/1272900" rel="noopener noreferrer" target="_blank">pivot table documentation</a>.</li>
+  <li>For Rows, add <code>continent</code>. For Values, add <code>lifeExp</code> and set the summary to <strong>AVERAGE</strong>. For Filters, add <code>year</code> and keep only <code>2007</code>. The filter matters: without it, the average mixes 1952 with 2007 and the question disappears.</li>
+  <li>Read the five averages on the new sheet. In a cell above the pivot, write a sentence that names the continent your table actually shows, together with the number. An example of the shape of that sentence: “In 2007, Oceania had the highest average life expectancy in this table, at … years.” Copy the continent and the figure from the pivot. The sentence is a record of what the sheet says.</li>
+</ol>
+
+<p>If you would rather type the summary than build it with the pivot editor, <code>QUERY</code> is the formula that does the same work. The <a href="#/tutorials/google-sheets">Sheets tutorial</a> includes a worked <code>QUERY</code>.</p>
+
+<p>One comparison will confirm that the rows contain a real change, and that the continent average is a summary of something you can also see up close. On the original sheet, filter <code>country</code> to a single country and <code>year</code> to 1952 and 2007. Subtract the earlier life expectancy from the later one. Keep that difference in your notes. The chart in the next section stays with the continent question; the country comparison is there so you have seen both the grouped result and two of the rows underneath it.</p>
+
+<hr />
+
+<h2>5. Present what you found</h2>
+
+<p>Presentation is part of the analysis. A correct table that a newcomer cannot read has not yet finished its work. The pivot is your working table. The chart is what you show.</p>
+
+<p>A bar chart is the right picture for this question because the categories are continents, and the task is to compare their averages. A line chart would suit a quantity changing through time. A scatter plot would suit two numbers on every row, such as income against life expectancy. The title of a chart earns its place when it states the finding, year included. A title that only names the columns tells the reader what was measured, and leaves them to discover what happened.</p>
+
+<ol>
+  <li>Select the pivot range that contains the continent names and the averages. Leave the Grand Total row out of the selection when the editor lets you; a total of averages is a different statistic, and it pulls the eye.</li>
+  <li>Choose <strong>Insert → Chart</strong> and select a bar chart. In the chart editor, sort the bars so the highest average is easy to find, at the top or at the left.</li>
+  <li>Replace the automatic title with the sentence you wrote above the pivot. “Average life expectancy by continent” names the axes. “In 2007, Oceania’s average life expectancy led the other continents in this table” reports the result. Use the continent your pivot showed.</li>
+  <li>Title the value axis in words a reader knows: years of life expectancy. The column name <code>lifeExp</code> is a fine name inside the file and a poor name on a chart.</li>
+  <li>Under the chart, cite the source in one line: the Gapminder five-year table, by way of the Plotly datasets CSV, and the date you fetched it. A reader should be able to find the same file.</li>
+  <li>Use <strong>Share</strong> and create a viewer link. A viewer can look and cannot accidentally edit the formula that produces the chart. Share the link to the sheet.</li>
+</ol>
+
+<p>Before you close the laptop, say the finding once out loud, and include one thing in the table that you had not expected. Speaking it is a test: if you cannot say it in a sentence, the chart is still a picture of a column. A comparison of this kind shows which group is higher. An explanation of why would be a further question, and it would deserve a chart of its own.</p>
+
+<hr />
+
+<h2>6. How to find a dataset of your own</h2>
+
+<p>Gapminder was chosen so that every instruction above could name a real column. The same sequence — import, inspect, group, present — applies to a file you go and find. The finding comes before the download. A spreadsheet you cannot explain is only a grid of numbers.</p>
+
+<p>Sourcing, in this sense, means locating a published table that can answer a question you have already written down, and recording enough about that table that someone else could fetch it again.</p>
+
+<ol>
+  <li><strong>Write the question in a cell before you search.</strong> “What has the unemployment rate in Massachusetts done over the last ten years?” can be matched to an agency and a file. “Interesting data about Massachusetts” describes a mood, and catalogs cannot search for a mood.</li>
+  <li><strong>Search a catalog.</strong> A catalog is a maintained index of datasets, which is a kinder place to look than the open web. For work at this library, a sensible order is <a href="https://data.mass.gov/" rel="noopener noreferrer" target="_blank">data.mass.gov</a> for Massachusetts agencies, <a href="https://data.census.gov/" rel="noopener noreferrer" target="_blank">data.census.gov</a> for Attleboro and the state, and <a href="https://data.gov/" rel="noopener noreferrer" target="_blank">Data.gov</a> for federal collections. When you know the subject and have not yet learned which agency keeps it, <a href="https://datasetsearch.research.google.com/" rel="noopener noreferrer" target="_blank">Google Dataset Search</a> searches across many catalogs at once.</li>
+  <li><strong>Choose a CSV when the catalog offers one.</strong> You want one header row and one fact in each column. A PDF, a dashboard with no export, or a map that will not yield a table will not survive <strong>File → Import</strong> in any useful way.</li>
+  <li><strong>Read the dataset’s own page.</strong> Note who published it, which years it covers, which places it describes, and what the license permits you to do with it. Write those four facts under the chart, beside the source line. When the file is national, filter it to Massachusetts, to Bristol County, or to Attleboro before you draw anything. A national total is a true number, and it will hide the local one if you leave them in the same chart.</li>
+  <li><strong>Notice the size before you commit.</strong> A download of tens of megabytes usually means you asked for too many years or too many columns. Request a smaller extract. A sheet that large will open, and then every formula will feel as though it has stalled.</li>
+  <li><strong>Keep private information out of the exercise.</strong> A public summary published by an agency is appropriate. A patron list, a staff roster, or any table you would hesitate to post on the library website is the wrong material for a practice sheet.</li>
+</ol>
+
+<p>When the catalog gives you an address that ends in a CSV, <code>IMPORTDATA</code> can fetch it the way it fetched Gapminder. When the catalog gives you a download button, save the file and bring it in with <strong>File → Import</strong>.</p>
+
+<p>Saving the file to a folder first is the moment the command-line session returns. Open a terminal, move to a practice folder with the <code>cd</code> you already know, and read the whole command before you press Enter. The terminal tutorial asked you to do that with anything pasted in, and <code>curl</code> — a program that fetches a web address and writes it to a file — is exactly the sort of pasted line that deserves a careful reading.</p>
+
+<pre><code>cd ~
+mkdir -p apl-data-practice
+cd apl-data-practice
+pwd
+curl -L -o gapminder.csv "https://raw.githubusercontent.com/plotly/datasets/master/gapminderDataFiveYear.csv"
+ls</code></pre>
+
+<p><code>mkdir -p</code> creates the folder if it is not already there. Afterward, <code>pwd</code> should end in <code>apl-data-practice</code>, and <code>ls</code> should list <code>gapminder.csv</code>. Import that file into Sheets. To fetch a different table, replace the address and the file name. If the resulting file opens as a login page or a block of HTML, the address was not a CSV; delete it and use the download button on the catalog page instead.</p>
+
+<p>Whatever file you bring in next, return to section 3 before you chart it. A new file earns the same inspection: a single header, columns that are the type you think they are, a row count you believe, and one question written down before the average is. The Massachusetts and federal tables further down the page are ready-made places to look.</p>
+</details>
+
+<details class="track">
+  <summary>Light track — another project in Google Sheets</summary>
+  <p>Remain in the spreadsheet. Choose a second file from the tables further down the page, and pose three questions of it. Make a chart for each if you like, and present the one whose sentence is clearest. Three finished charts are a gallery; one well-titled chart is a finding.</p>
+  <ol>
+    <li><strong>Penguins, or iris.</strong> Compute one average by species. On the penguin file, find the blank measurements first. An average that silently skips blank cells is a different number from an average that treats blanks as zero, and you will want to know which one Sheets is giving you.</li>
+    <li><strong>MBTA ridership.</strong> Ask which mode, or which bus route, carries the most riders. When the file offers a daily average or a rate, prefer that to a raw total, so a longer month does not win merely by containing more days.</li>
+    <li><strong>Attleboro beside Massachusetts.</strong> Take one Census measure, in the same year, and place the city next to the state. Say which figure is higher, and by how much.</li>
+    <li><strong>A weather station nearby.</strong> From NOAA, take the average high by month. The title should name the station and the years, so the chart cannot be mistaken for the climate of the whole state.</li>
+  </ol>
+  <p>This track is finished when the chart title is a sentence, the axes name their units, and the line under the chart names the agency and the day you downloaded the file.</p>
+</details>
+
+<details class="track">
+  <summary>Heavy track — the same question in Google Colab</summary>
+  <p><a href="https://colab.research.google.com/" rel="noopener noreferrer" target="_blank">Google Colab</a> is a notebook that runs in the browser. A notebook alternates explanation, written in ordinary paragraphs, with cells of code that run when you ask them to. Colab already includes pandas, the Python library most often used to hold a table in memory, and the libraries that draw charts. You can do this track without installing Python on the computer. If the language itself is new, the <a href="#/tutorials/python">Python tutorial</a> is a short orientation. The mechanics of cells, files, and sharing are in the <a href="https://colab.research.google.com/notebooks/intro.ipynb" rel="noopener noreferrer" target="_blank">Colab welcome notebook</a>.</p>
+  <ol>
+    <li>Choose <strong>File → New notebook</strong>, and name the notebook with the question, as you named the spreadsheet.</li>
+    <li>Paste the two cells below into successive code cells. Run each with Shift+Enter. The first loads the same Gapminder file and shows you its first rows and the type of each column, which is the inspection from section 3, done in Python. The second restricts the table to 2007, averages life expectancy by continent, sorts the result, and draws the bar chart.</li>
+    <li>Above the plot, add a text cell — in a notebook this is called a markdown cell — and write the finding as a sentence. Include the source, and include one limit of the data: the years step by five, and each figure is a country average, so the chart describes countries grouped into continents.</li>
+    <li>Share a viewer link, as you did with the sheet.</li>
+  </ol>
+  <pre><code>import pandas as pd
+
+df = pd.read_csv("https://raw.githubusercontent.com/plotly/datasets/master/gapminderDataFiveYear.csv")
+df.head()
+df.dtypes</code></pre>
+  <pre><code>y2007 = df[df["year"] == 2007]
+summary = y2007.groupby("continent", as_index=False)["lifeExp"].mean()
+summary = summary.sort_values("lifeExp", ascending=False)
+summary.plot.bar(x="continent", y="lifeExp", legend=False)</code></pre>
+  <p><code>groupby</code> is the same idea as the pivot table: rows that share a value of <code>continent</code> become one row, and <code>mean</code> is the average. Once that cell draws a chart you recognize from the spreadsheet, point <code>read_csv</code> at a Massachusetts or federal file from the tables further down the page, and filter to this state before you group. If you use CDC PLACES, say in the text cell that the values are modeled rates.</p>
+  <p>A map is a reasonable next picture only after the bar chart and the sentence already exist. A choropleth, which colors regions according to a number, needs both a table and a set of boundaries. The map references are in the tables further down the page.</p>
+</details>
+
+<h2>Datasets</h2>
 
 <h3>Common teaching sets</h3>
 
-<p>Small, clean, and used in intro courses because a chart falls out in one sitting. Start here if the spreadsheet itself is the new skill.</p>
+<p>Small, well documented files used in introductory courses. Gapminder is the worked example in the step-by-step path. The others take the same treatment once that chart exists.</p>
 
-<div class="table-wrap"><table class="resource-table"><thead><tr><th>Dataset</th><th>A first question</th><th>Link</th></tr></thead><tbody>
-<tr><td>Gapminder (country, every five years)</td><td>Does life expectancy rise with GDP per capita, or over time? Population, continent, life expectancy, and GDP per capita — the table behind most “data story” demos.</td><td><a href="https://www.gapminder.org/data/" rel="noopener noreferrer" target="_blank">Gapminder data</a><br /><a href="https://raw.githubusercontent.com/plotly/datasets/master/gapminderDataFiveYear.csv" rel="noopener noreferrer" target="_blank">CSV used in Plotly and pandas tutorials</a></td></tr>
-<tr><td>Palmer Penguins</td><td>Average body mass by species. A few cells are blank on purpose — that is the cleaning step. This is the set that replaced iris in a lot of classrooms.</td><td><a href="https://allisonhorst.github.io/palmerpenguins/" rel="noopener noreferrer" target="_blank">Palmer Penguins</a><br /><a href="https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv" rel="noopener noreferrer" target="_blank">penguins.csv</a></td></tr>
-<tr><td>Iris</td><td>Sepal length by species. 150 rows, no missing values. The oldest teaching table in statistics.</td><td><a href="https://raw.githubusercontent.com/mwaskom/seaborn-data/master/iris.csv" rel="noopener noreferrer" target="_blank">iris.csv</a> (the file Seaborn’s tutorials load)</td></tr>
-<tr><td>Titanic passengers</td><td>Survival <em>rate</em> by class or by sex — a rate, not a count of survivors. The historical passenger list most intro courses assign first.</td><td><a href="https://raw.githubusercontent.com/datasciencedojo/datasets/master/titanic.csv" rel="noopener noreferrer" target="_blank">titanic.csv</a></td></tr>
-<tr><td>FiveThirtyEight college majors</td><td>Median earnings by major category, or the share of graduates who are women. A standard data-journalism exercise.</td><td><a href="https://github.com/fivethirtyeight/data" rel="noopener noreferrer" target="_blank">FiveThirtyEight data</a><br /><a href="https://raw.githubusercontent.com/fivethirtyeight/data/master/college-majors/recent-grads.csv" rel="noopener noreferrer" target="_blank">recent-grads.csv</a></td></tr>
+<div class="table-wrap"><table class="resource-table"><thead><tr><th>Dataset</th><th>What it is good for learning</th><th>Link</th></tr></thead><tbody>
+<tr><td>Gapminder</td><td>Countries every five years: population, continent, life expectancy, and GDP per person. The file behind the step-by-step path.</td><td><a href="https://www.gapminder.org/data/" rel="noopener noreferrer" target="_blank">Gapminder data</a> · <a href="https://raw.githubusercontent.com/plotly/datasets/master/gapminderDataFiveYear.csv" rel="noopener noreferrer" target="_blank">CSV</a></td></tr>
+<tr><td>Palmer Penguins</td><td>Body measurements of three penguin species. Widely used in place of the older iris table, because it is small, vivid, and includes a few blank cells you are meant to notice before you average.</td><td><a href="https://allisonhorst.github.io/palmerpenguins/" rel="noopener noreferrer" target="_blank">Palmer Penguins</a> · <a href="https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv" rel="noopener noreferrer" target="_blank">CSV</a></td></tr>
+<tr><td>Iris</td><td>Measurements of 150 iris flowers, the classic teaching table in statistics. There are no missing values, which makes it a gentle first grouping exercise.</td><td><a href="https://raw.githubusercontent.com/mwaskom/seaborn-data/master/iris.csv" rel="noopener noreferrer" target="_blank">iris.csv</a></td></tr>
+<tr><td>Titanic passengers</td><td>The passenger list most introductory courses meet first. The interesting quantity is a survival rate — survivors divided by passengers — within class or sex, because a raw count mostly reflects how many people were in the group.</td><td><a href="https://raw.githubusercontent.com/datasciencedojo/datasets/master/titanic.csv" rel="noopener noreferrer" target="_blank">titanic.csv</a></td></tr>
+<tr><td>FiveThirtyEight college majors</td><td>Recent U.S. college graduates by major, including median earnings and the share of graduates who are women. A standard exercise in data journalism.</td><td><a href="https://github.com/fivethirtyeight/data" rel="noopener noreferrer" target="_blank">FiveThirtyEight data</a> · <a href="https://raw.githubusercontent.com/fivethirtyeight/data/master/college-majors/recent-grads.csv" rel="noopener noreferrer" target="_blank">CSV</a></td></tr>
 </tbody></table></div>
 
 <h3>Massachusetts</h3>
 
-<p>State and regional files. Attleboro does not publish a city open-data portal; use the state catalog, then Census (below) when you want the city itself.</p>
+<p>Attleboro does not publish a municipal open-data catalog of its own. For a question about the city, the state catalogs here and the Census profiles in the next table are the practical starting points.</p>
 
-<div class="table-wrap"><table class="resource-table"><thead><tr><th>Dataset</th><th>A first question</th><th>Link</th></tr></thead><tbody>
-<tr><td>Massachusetts open data catalog</td><td>Search here before you hunt for a one-off spreadsheet. Download CSV when the dataset page offers it.</td><td><a href="https://data.mass.gov/" rel="noopener noreferrer" target="_blank">data.mass.gov</a></td></tr>
-<tr><td>MBTA ridership (Blue Book)</td><td>Which mode carries the most riders? Bus ridership by route is the more detailed file if the monthly totals feel too small.</td><td><a href="https://mbta-massdot.opendata.arcgis.com/" rel="noopener noreferrer" target="_blank">MBTA Blue Book portal</a><br /><a href="https://gis.data.mass.gov/datasets/8daf4a33925a4df59183f860826d29ee" rel="noopener noreferrer" target="_blank">Bus ridership by route and stop</a></td></tr>
-<tr><td>DESE school and district profiles</td><td>Enrollment or assessment results by district. Public summaries only — no student-level records.</td><td><a href="https://profiles.doe.mass.edu/" rel="noopener noreferrer" target="_blank">profiles.doe.mass.edu</a></td></tr>
-<tr><td>MassGIS</td><td>Counts of a layer you can actually total in a sheet: towns, open space, or protected land. Save the map for the heavy track.</td><td><a href="https://open-data-massgis.hub.arcgis.com/" rel="noopener noreferrer" target="_blank">MassGIS open data hub</a></td></tr>
+<div class="table-wrap"><table class="resource-table"><thead><tr><th>Dataset</th><th>A question it can answer</th><th>Link</th></tr></thead><tbody>
+<tr><td>Massachusetts open data catalog</td><td>The index of tables state agencies already publish. Search here before you go looking for a spreadsheet someone emailed around.</td><td><a href="https://data.mass.gov/" rel="noopener noreferrer" target="_blank">data.mass.gov</a></td></tr>
+<tr><td>MBTA ridership</td><td>Which mode of transit, or which bus route, carries the most riders? The Blue Book is the system-wide collection; the bus file is the more detailed one.</td><td><a href="https://mbta-massdot.opendata.arcgis.com/" rel="noopener noreferrer" target="_blank">MBTA Blue Book</a> · <a href="https://gis.data.mass.gov/datasets/8daf4a33925a4df59183f860826d29ee" rel="noopener noreferrer" target="_blank">Bus ridership</a></td></tr>
+<tr><td>DESE school and district profiles</td><td>Enrollment or assessment results by district, as the Department of Elementary and Secondary Education publishes them. These are public summaries.</td><td><a href="https://profiles.doe.mass.edu/" rel="noopener noreferrer" target="_blank">profiles.doe.mass.edu</a></td></tr>
+<tr><td>MassGIS</td><td>Counts you can total in a sheet: municipalities, open space, protected land.</td><td><a href="https://open-data-massgis.hub.arcgis.com/" rel="noopener noreferrer" target="_blank">MassGIS hub</a></td></tr>
 </tbody></table></div>
 
 <h3>Federal</h3>
 
-<p>National sources. Filter to Massachusetts, Bristol County, or Attleboro before you chart, or a national total will bury the local story. Several of these downloads are large — keep the columns you need and delete the rest.</p>
+<p>Federal datasets are often national. They become local when you filter them. Download the table the site offers, then keep Massachusetts, Bristol County, or Attleboro, and set the rest aside.</p>
 
-<div class="table-wrap"><table class="resource-table"><thead><tr><th>Dataset</th><th>A first question</th><th>Link</th></tr></thead><tbody>
-<tr><td>Census profile — Massachusetts</td><td>Population, age, or housing for the state. Download a table from the profile; don’t copy numbers off the page by hand.</td><td><a href="https://data.census.gov/profile/Massachusetts?g=040XX00US25" rel="noopener noreferrer" target="_blank">Massachusetts profile</a></td></tr>
-<tr><td>Census profile — Attleboro city</td><td>The same measures for the library’s city. Compare Attleboro to the state only after both tables use the same year.</td><td><a href="https://data.census.gov/profile/Attleboro_city,_Massachusetts?g=160XX00US2502690" rel="noopener noreferrer" target="_blank">Attleboro city profile</a></td></tr>
-<tr><td>American Community Survey</td><td>Income, commute, or housing costs for a town or county. This is the table most local demographic stories actually use.</td><td><a href="https://data.census.gov/" rel="noopener noreferrer" target="_blank">data.census.gov</a></td></tr>
-<tr><td>CDC PLACES (county estimates)</td><td>One health measure across Massachusetts counties — a rate, not a count of patients. These are model-based estimates.</td><td><a href="https://data.cdc.gov/d/swc5-untb" rel="noopener noreferrer" target="_blank">PLACES county data</a></td></tr>
-<tr><td>NOAA Climate Data Online</td><td>Average high or rainy days by month for a station near Attleboro. Request a small date range so the CSV stays workable.</td><td><a href="https://www.ncdc.noaa.gov/cdo-web/" rel="noopener noreferrer" target="_blank">Climate Data Online</a></td></tr>
-<tr><td>College Scorecard</td><td>Completion or earnings for Massachusetts colleges. The institution file is a large zip — filter to MA after you import.</td><td><a href="https://collegescorecard.ed.gov/data/" rel="noopener noreferrer" target="_blank">College Scorecard data</a></td></tr>
-<tr><td>EPA outdoor air quality</td><td>A pollutant at one monitor, compared across years or sites. Download the smallest extract the site will give you.</td><td><a href="https://www.epa.gov/outdoor-air-quality-data" rel="noopener noreferrer" target="_blank">Outdoor air quality data</a></td></tr>
-<tr><td>BLS Local Area Unemployment</td><td>The unemployment rate for Massachusetts or the Providence-Warwick, RI-MA area (it includes Attleboro) over time. Use the data finder and export a table.</td><td><a href="https://www.bls.gov/lau/data.htm" rel="noopener noreferrer" target="_blank">LAUS databases</a></td></tr>
-<tr><td>Data.gov</td><td>The federal catalog, when the topic you want is not in the rows above.</td><td><a href="https://data.gov/" rel="noopener noreferrer" target="_blank">data.gov</a></td></tr>
+<div class="table-wrap"><table class="resource-table"><thead><tr><th>Dataset</th><th>A question it can answer</th><th>Link</th></tr></thead><tbody>
+<tr><td>Census profile — Massachusetts</td><td>Population, age, or housing for the state. Download the table from the profile so the figures stay in cells, where a formula can see them.</td><td><a href="https://data.census.gov/profile/Massachusetts?g=040XX00US25" rel="noopener noreferrer" target="_blank">Massachusetts profile</a></td></tr>
+<tr><td>Census profile — Attleboro city</td><td>The same measure for Attleboro. A comparison with the state is fair when both numbers come from the same year and the same definition.</td><td><a href="https://data.census.gov/profile/Attleboro_city,_Massachusetts?g=160XX00US2502690" rel="noopener noreferrer" target="_blank">Attleboro city profile</a></td></tr>
+<tr><td>American Community Survey</td><td>The Census Bureau’s ongoing survey of income, commuting, and housing costs, published for towns and counties. This is the table behind most local demographic descriptions.</td><td><a href="https://data.census.gov/" rel="noopener noreferrer" target="_blank">data.census.gov</a></td></tr>
+<tr><td>CDC PLACES</td><td>One health measure compared across Massachusetts counties. The figures are model-based estimates of a rate in the population, produced so that small areas can be compared. They are estimates, and the chart title should say so.</td><td><a href="https://data.cdc.gov/d/swc5-untb" rel="noopener noreferrer" target="_blank">PLACES county data</a></td></tr>
+<tr><td>NOAA Climate Data Online</td><td>Average high temperature, or number of rainy days, by month at a weather station near Attleboro. A short date range keeps the CSV small enough to work in.</td><td><a href="https://www.ncdc.noaa.gov/cdo-web/" rel="noopener noreferrer" target="_blank">Climate Data Online</a></td></tr>
+<tr><td>College Scorecard</td><td>Completion and earnings for colleges, published by the U.S. Department of Education. The institution file is a large archive; after import, keep the Massachusetts rows.</td><td><a href="https://collegescorecard.ed.gov/data/" rel="noopener noreferrer" target="_blank">College Scorecard data</a></td></tr>
+<tr><td>EPA outdoor air quality</td><td>A single pollutant at a monitoring site, compared across years or across sites. Take the smallest extract the site will give you.</td><td><a href="https://www.epa.gov/outdoor-air-quality-data" rel="noopener noreferrer" target="_blank">Outdoor air quality data</a></td></tr>
+<tr><td>BLS Local Area Unemployment</td><td>The unemployment rate for Massachusetts, or for the Providence-Warwick, RI-MA metropolitan area, which includes Attleboro. Use the data finder and export a table.</td><td><a href="https://www.bls.gov/lau/data.htm" rel="noopener noreferrer" target="_blank">LAUS databases</a></td></tr>
 </tbody></table></div>
 
-<hr />
+<h3>Maps</h3>
 
-<h2>Google Colab</h2>
-
-<p><a href="https://colab.research.google.com/" rel="noopener noreferrer" target="_blank">Google Colab</a> is the heavy-track option: a Jupyter notebook in the browser. Pandas and the plotting libraries are already installed. The same CSVs work here. If the notebook language is new, skim the <a href="#/tutorials/python">Python tutorial</a> for the syntax, then come back to the cells below.</p>
-
-<ol>
-  <li>Open Colab → <strong>File → New notebook</strong>. Name it after the question, not “Untitled.”</li>
-  <li>Upload a CSV with the folder icon, or pass a public <code>https://</code> URL to <code>read_csv</code>.</li>
-  <li>Run one cell at a time with Shift+Enter. A markdown cell is for the finding; a code cell is for the work.</li>
-</ol>
-
-<pre><code>import pandas as pd
-
-df = pd.read_csv("https://raw.githubusercontent.com/plotly/datasets/master/gapminderDataFiveYear.csv")
-df.head()
-df.describe(include="all")
-
-summary = df.groupby("continent", as_index=False)["lifeExp"].mean()
-summary.plot.bar(x="continent", y="lifeExp", legend=False)</code></pre>
-
-<p>The <a href="https://colab.research.google.com/notebooks/intro.ipynb" rel="noopener noreferrer" target="_blank">Colab welcome notebook</a> covers cells, files, and sharing.</p>
-
-<hr />
-
-<h2>Data analysis techniques</h2>
-
-<p>Do these in order. Stop when you can answer the question — you do not need every technique on one dataset.</p>
-
-<ol>
-  <li><strong>Ask one question first.</strong> “Which MBTA mode carries the most riders?” is a question. “Explore transit” is not.</li>
-  <li><strong>Inspect.</strong> How many rows? What are the column names and types? Sort and filter before you trust a total. In Sheets that is filters and a glance at the first screen of rows; in Colab it is <code>head</code>, <code>dtypes</code>, and <code>describe</code>.</li>
-  <li><strong>Clean.</strong> One fact per column. Drop or fill blank rows you cannot interpret. Watch for duplicates and for numbers stored as text (a <code>SUM</code> that ignores them). Penguins has blank measurements on purpose.</li>
-  <li><strong>Summarize.</strong> Count, sum, average, min, and max. These answer “how many” and “how much.”</li>
-  <li><strong>Group.</strong> Totals by category: continent, species, mode, county, year. Pivot table or <code>QUERY</code> in Sheets; <code>groupby</code> in pandas.</li>
-  <li><strong>Compare.</strong> Two groups, or this period versus last. Attleboro against Massachusetts only works when the year and the definition match.</li>
-  <li><strong>Use a rate when size differs.</strong> Per-capita, share of total, or per day. A bigger county will “win” a raw count even when the rate is lower. Titanic survival and CDC PLACES are both rate questions.</li>
-</ol>
-
-<p>A chart shows association. Say what the numbers show, and leave causes for a follow-up question. PLACES figures are modeled estimates, not a count of patients.</p>
-
-<hr />
-
-<h2>How to present the data</h2>
-
-<p>The presentation is part of the project. A correct table that nobody can read is unfinished.</p>
-
-<ul>
-  <li><strong>Title the chart with the finding</strong>, as a sentence: “Life expectancy rose in every continent in this table.” “Chart 1” and the column name are not titles.</li>
-  <li><strong>Match the chart to the question.</strong> Bar for categories. Line for change over time. Scatter when you are relating two numbers (Gapminder’s GDP and life expectancy). A pie only when there are a few slices that add to a whole.</li>
-  <li><strong>Label axes and units</strong> (years, dollars, rides, percent). Sort bars so the story is visible — usually largest to smallest, or chronological for time.</li>
-  <li><strong>Cite the source</strong> under the chart or in a notebook markdown cell: dataset name, who published it, and the date you downloaded it.</li>
-  <li><strong>Say one insight out loud</strong> — including one thing you did not expect. In Colab, write that sentence in a markdown cell above the plot. In Sheets, put it in a cell above the chart.</li>
-  <li><strong>Share the artifact</strong>, not a screenshot of a formula error. Sheets: Share → viewer link. Colab: Share → viewer link.</li>
-</ul>
-
-<hr />
-
-<h2>Light experience</h2>
-
-<p>In Google Sheets, load one dataset from the lists above and answer three focused questions. Present the best chart.</p>
-
-<h3>Project ideas</h3>
-
-<ol>
-  <li><strong>Gapminder or Penguins</strong> — One grouped average and one comparison. Finish the sentence title before you touch colors.</li>
-  <li><strong>MBTA ridership</strong> — Which mode, or which bus route, carries the most riders? Weekday versus another day type if the file has it.</li>
-  <li><strong>Attleboro and Massachusetts (Census)</strong> — One measure, same year, city next to state. Say which is higher and by how much.</li>
-  <li><strong>NOAA station history</strong> — Average high by month, or rainy days per year, for a station near Attleboro.</li>
-</ol>
-
-<h3>Learning goals</h3>
-
-<ul>
-  <li>Loading a CSV with Import or <code>IMPORTDATA</code></li>
-  <li>Aggregation: filters, <code>COUNTIF</code> / <code>AVERAGE</code>, a pivot table, or <code>QUERY</code></li>
-  <li>Choosing the chart and writing a sentence title</li>
-</ul>
-
-<hr />
-
-<h2>Heavy experience</h2>
-
-<p>Use Google Colab on a Massachusetts or federal file: a grouped comparison, a rate, and a short written finding next to the chart. Stretch into an interactive map only after the table and the sentence are solid.</p>
-
-<h3>Project ideas</h3>
-
-<ol>
-  <li><strong>CDC PLACES</strong> — One measure across Massachusetts counties. Label it as a model-based rate.</li>
-  <li><strong>College Scorecard</strong> — Massachusetts institutions only. Completion or earnings, with the school count visible so a single campus doesn’t look like a statewide fact.</li>
-  <li><strong>Census over time</strong> — Population, age, or housing for Attleboro or Bristol County, with the change called out in the title.</li>
-  <li><strong>MassGIS or transit</strong> — A bar comparison first. A choropleth only if you still have time.</li>
-  <li><strong>Air quality</strong> — EPA monitor readings compared across sites or years.</li>
-</ol>
-
-<h3>Learning goals</h3>
-
-<ul>
-  <li><code>groupby</code>, a rate column, and a labeled matplotlib or seaborn chart in Colab</li>
-  <li>A markdown cell that states the finding, the source, and one caveat</li>
-  <li>Optional: joining a table to lat/lon and a simple map</li>
-</ul>
-
-<h3>Map resources</h3>
+<p>For the heavy path, once a bar chart and a sentence already exist. A choropleth colors regions according to a number, and needs both a table and a set of boundaries.</p>
 
 <div class="table-wrap"><table class="resource-table"><thead><tr><th>Kind</th><th>Link</th></tr></thead><tbody>
 <tr><td>Wikipedia — Geographic information system</td><td><a href="https://en.wikipedia.org/wiki/Geographic_information_system" rel="noopener noreferrer" target="_blank">https://en.wikipedia.org/wiki/Geographic_information_system</a></td></tr>
 <tr><td>Wikipedia — Choropleth map</td><td><a href="https://en.wikipedia.org/wiki/Choropleth_map" rel="noopener noreferrer" target="_blank">https://en.wikipedia.org/wiki/Choropleth_map</a></td></tr>
 <tr><td>Folium (Python maps)</td><td><a href="https://python-visualization.github.io/folium/latest/" rel="noopener noreferrer" target="_blank">https://python-visualization.github.io/folium/latest/</a></td></tr>
 <tr><td>Leaflet quick start</td><td><a href="https://leafletjs.com/examples/quick-start/" rel="noopener noreferrer" target="_blank">https://leafletjs.com/examples/quick-start/</a></td></tr>
-<tr><td>GeoJSON format</td><td><a href="https://geojson.org/" rel="noopener noreferrer" target="_blank">https://geojson.org/</a></td></tr>
+<tr><td>GeoJSON</td><td><a href="https://geojson.org/" rel="noopener noreferrer" target="_blank">https://geojson.org/</a></td></tr>
 <tr><td>US Census Bureau API</td><td><a href="https://www.census.gov/data/developers/guidance/api-user-guide.html" rel="noopener noreferrer" target="_blank">https://www.census.gov/data/developers/guidance/api-user-guide.html</a></td></tr>
 <tr><td>OpenStreetMap</td><td><a href="https://www.openstreetmap.org/" rel="noopener noreferrer" target="_blank">https://www.openstreetmap.org/</a></td></tr>
 </tbody></table></div>
 
 <hr />
 
-<h2>Resources</h2>
+<h2>Further reading</h2>
 
-<p>On this site: the <a href="#/tutorials/google-sheets">Google Sheets tutorial</a> (formulas, filters, <code>QUERY</code>, and chart titles) and the <a href="#/tutorials/python">Python tutorial</a> (syntax for Colab cells).</p>
+<p>The three articles below are the encyclopedic entries for the work of this session and for the work that sits just beyond it. Each is worth reading once you have a chart of your own, because the vocabulary is easier to keep when you have already done the thing it names.</p>
 
-<div class="table-wrap"><table class="resource-table"><thead><tr><th>Kind</th><th>Link</th></tr></thead><tbody>
-<tr><td>Google Sheets</td><td><a href="https://sheets.google.com/" rel="noopener noreferrer" target="_blank">https://sheets.google.com/</a></td></tr>
-<tr><td>Sheets — pivot tables</td><td><a href="https://support.google.com/docs/answer/1272900" rel="noopener noreferrer" target="_blank">https://support.google.com/docs/answer/1272900</a></td></tr>
-<tr><td>Sheets — IMPORTDATA</td><td><a href="https://support.google.com/docs/answer/3093335" rel="noopener noreferrer" target="_blank">https://support.google.com/docs/answer/3093335</a></td></tr>
-<tr><td>Google Colab</td><td><a href="https://colab.research.google.com/" rel="noopener noreferrer" target="_blank">https://colab.research.google.com/</a></td></tr>
-<tr><td>Colab welcome notebook</td><td><a href="https://colab.research.google.com/notebooks/intro.ipynb" rel="noopener noreferrer" target="_blank">https://colab.research.google.com/notebooks/intro.ipynb</a></td></tr>
-<tr><td>Wikipedia — Open data</td><td><a href="https://en.wikipedia.org/wiki/Open_data" rel="noopener noreferrer" target="_blank">https://en.wikipedia.org/wiki/Open_data</a></td></tr>
-<tr><td>Wikipedia — Data visualization</td><td><a href="https://en.wikipedia.org/wiki/Data_visualization" rel="noopener noreferrer" target="_blank">https://en.wikipedia.org/wiki/Data_visualization</a></td></tr>
-<tr><td>Wikipedia — CSV</td><td><a href="https://en.wikipedia.org/wiki/Comma-separated_values" rel="noopener noreferrer" target="_blank">https://en.wikipedia.org/wiki/Comma-separated_values</a></td></tr>
-<tr><td>Pandas getting started</td><td><a href="https://pandas.pydata.org/docs/getting_started/index.html" rel="noopener noreferrer" target="_blank">https://pandas.pydata.org/docs/getting_started/index.html</a></td></tr>
-<tr><td>Pandas — groupby</td><td><a href="https://pandas.pydata.org/docs/user_guide/groupby.html" rel="noopener noreferrer" target="_blank">https://pandas.pydata.org/docs/user_guide/groupby.html</a></td></tr>
-<tr><td>Matplotlib tutorials</td><td><a href="https://matplotlib.org/stable/tutorials/index.html" rel="noopener noreferrer" target="_blank">https://matplotlib.org/stable/tutorials/index.html</a></td></tr>
-<tr><td>Seaborn tutorial</td><td><a href="https://seaborn.pydata.org/tutorial.html" rel="noopener noreferrer" target="_blank">https://seaborn.pydata.org/tutorial.html</a></td></tr>
-<tr><td>Google Dataset Search</td><td><a href="https://datasetsearch.research.google.com/" rel="noopener noreferrer" target="_blank">https://datasetsearch.research.google.com/</a></td></tr>
-</tbody></table></div>
+<ul>
+  <li><a href="https://en.wikipedia.org/wiki/Data_analysis" rel="noopener noreferrer" target="_blank">Data analysis</a> is the practice of inspecting, cleaning, and summarizing data in order to answer a stated question. The walkthrough you just finished — look at the rows, group them, and present the average — is analysis in that sense.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Data_science" rel="noopener noreferrer" target="_blank">Data science</a> is the broader field that includes analysis and then goes on to modeling and prediction: using what a dataset has already shown to say something about cases you have not yet seen. A model is optional. The chart from section 5 is complete without one.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Data_mining" rel="noopener noreferrer" target="_blank">Data mining</a> is the search through a large body of data for patterns that were not specified in advance. It becomes useful when you already trust your tools and want the file to surprise you. This session began with a question on purpose, which is the surer way to learn the tools.</li>
+</ul>
 
-<hr />
-
-<h2>Suggested session flow</h2>
-
-<ol>
-  <li>Agree on one question the chart should answer, and pick the matching dataset above.</li>
-  <li>Import a small CSV. If the federal file is huge, keep one geography and a few columns.</li>
-  <li>Clean, then summarize. Plot only after the summary number looks right.</li>
-  <li>Write the finding as the chart title. Share one insight you did not expect, and name the source.</li>
-</ol>
+<p>On the same shelf: <a href="https://en.wikipedia.org/wiki/Open_data" rel="noopener noreferrer" target="_blank">open data</a>, for the idea of publishing tables the public may reuse; <a href="https://en.wikipedia.org/wiki/Data_visualization" rel="noopener noreferrer" target="_blank">data visualization</a>, for the craft of the chart itself; and <a href="https://en.wikipedia.org/wiki/Comma-separated_values" rel="noopener noreferrer" target="_blank">comma-separated values</a>, for the file format behind every import tonight. If the Colab track sent you into Python, the matching references are the pandas guides to <a href="https://pandas.pydata.org/docs/getting_started/index.html" rel="noopener noreferrer" target="_blank">getting started</a> and to <a href="https://pandas.pydata.org/docs/user_guide/groupby.html" rel="noopener noreferrer" target="_blank">groupby</a>.</p>

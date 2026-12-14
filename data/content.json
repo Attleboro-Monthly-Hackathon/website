@@ -41,7 +41,7 @@
       "title": "Data for Good",
       "theme": "Local open data",
       "summary": "Analyze a public dataset in Google Sheets or Colab, then present the finding in a chart people can read.",
-      "lede": "This session\u2019s goal. One public dataset in Google Sheets or Colab, a few analysis steps, and a chart that states what you found.",
+      "lede": "A walkthrough from the command-line session and last month\u2019s spreadsheets through one public dataset, to a chart someone else can read.",
       "bannerTitle": "Sheets, Colab, and a clear chart",
       "bannerText": "Analyze one public dataset in Google Sheets or Colab, then present the finding so someone else can read it.",
       "sourcePath": "content/themes/data-for-good.html"
