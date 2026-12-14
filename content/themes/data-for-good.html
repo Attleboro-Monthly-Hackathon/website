@@ -1,47 +1,231 @@
-<p><strong>Theme:</strong> Visualizing local info</p>
+<p><strong>Theme:</strong> Sheets, Colab, and a clear chart</p>
+
+<p>This month’s goal is one public dataset, a few analysis steps, and a result someone else can read. Work in <strong>Google Sheets</strong>. <strong>Google Colab</strong> is the stretch if you want Python instead of a spreadsheet. Prefer one dataset and one clear finding over a sprawling dashboard.</p>
+
+<p>Use public or made-up practice data only. Do not put patron records or other private library data in a shared sheet or notebook.</p>
+
+<hr />
+
+<h2>Session agenda</h2>
+
+<p>Stay with the group for the Sheets steps, then pick one dataset and work at your own pace. The formula details live in the <a href="#/tutorials/google-sheets">Google Sheets tutorial</a>.</p>
+
+<ol>
+  <li><strong>Open Google Sheets</strong> — A blank spreadsheet at <a href="https://sheets.google.com/" rel="noopener noreferrer" target="_blank">sheets.google.com</a>. Glance at <code>SUM</code>, <code>AVERAGE</code>, and <code>COUNTIF</code> if those are rusty.</li>
+  <li><strong>Pick a dataset</strong> — A small teaching file if you want to learn the moves, or a Massachusetts or federal file if you want a local question. Links are below.</li>
+  <li><strong>Analyze</strong> — Load the CSV, clean the obvious problems, then answer one question with a count, an average, or a group-by.</li>
+  <li><strong>Present</strong> — One chart, a sentence title, labeled axes, a source line, and one insight you say out loud.</li>
+</ol>
+
+<hr />
+
+<h2>Google Sheets</h2>
+
+<p>Sheets is the spreadsheet for this session. You need a free Google account. Headers go in row 1, one fact per column, formulas start with <code>=</code>, and the chart sits on a second tab — not on top of the raw dump. Follow-along steps for filters, <code>SUM</code>, <code>AVERAGE</code>, <code>COUNTIF</code>, <code>QUERY</code>, and chart titles are in the <a href="#/tutorials/google-sheets">Sheets tutorial</a>.</p>
+
+<ul>
+  <li><strong>File → Import → Upload</strong> for a CSV you downloaded. Choose “Replace current sheet” on a blank file.</li>
+  <li>For a small public CSV, <code>IMPORTDATA</code> pulls it straight into the sheet. If the formula errors, download the file and use Import instead.</li>
+  <li><strong>View → Freeze → 1 row</strong>, then <strong>Data → Create a filter</strong>.</li>
+</ul>
+
+<pre><code>=IMPORTDATA("https://raw.githubusercontent.com/plotly/datasets/master/gapminderDataFiveYear.csv")
+
+=COUNTA(A2:A500)
+=AVERAGE(E2:E500)
+=COUNTIF(C2:C500, "Asia")</code></pre>
+
+<p>For a group-by without writing every formula: select the data → <strong>Insert → Pivot table</strong>. Put the category in Rows and a count or average in Values. Then <strong>Insert → Chart</strong> on that summary. <code>QUERY</code> does the same job in a formula; the tutorial has an example.</p>
+
+<hr />
+
+<h2>Datasets to start from</h2>
+
+<p>Pick one file. The first group is what courses use to teach the mechanics. The next two are the civic data: Massachusetts, then federal sources you can filter to this state or to Attleboro.</p>
+
+<h3>Common teaching sets</h3>
+
+<p>Small, clean, and used in intro courses because a chart falls out in one sitting. Start here if the spreadsheet itself is the new skill.</p>
+
+<div class="table-wrap"><table class="resource-table"><thead><tr><th>Dataset</th><th>A first question</th><th>Link</th></tr></thead><tbody>
+<tr><td>Gapminder (country, every five years)</td><td>Does life expectancy rise with GDP per capita, or over time? Population, continent, life expectancy, and GDP per capita — the table behind most “data story” demos.</td><td><a href="https://www.gapminder.org/data/" rel="noopener noreferrer" target="_blank">Gapminder data</a><br /><a href="https://raw.githubusercontent.com/plotly/datasets/master/gapminderDataFiveYear.csv" rel="noopener noreferrer" target="_blank">CSV used in Plotly and pandas tutorials</a></td></tr>
+<tr><td>Palmer Penguins</td><td>Average body mass by species. A few cells are blank on purpose — that is the cleaning step. This is the set that replaced iris in a lot of classrooms.</td><td><a href="https://allisonhorst.github.io/palmerpenguins/" rel="noopener noreferrer" target="_blank">Palmer Penguins</a><br /><a href="https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv" rel="noopener noreferrer" target="_blank">penguins.csv</a></td></tr>
+<tr><td>Iris</td><td>Sepal length by species. 150 rows, no missing values. The oldest teaching table in statistics.</td><td><a href="https://raw.githubusercontent.com/mwaskom/seaborn-data/master/iris.csv" rel="noopener noreferrer" target="_blank">iris.csv</a> (the file Seaborn’s tutorials load)</td></tr>
+<tr><td>Titanic passengers</td><td>Survival <em>rate</em> by class or by sex — a rate, not a count of survivors. The historical passenger list most intro courses assign first.</td><td><a href="https://raw.githubusercontent.com/datasciencedojo/datasets/master/titanic.csv" rel="noopener noreferrer" target="_blank">titanic.csv</a></td></tr>
+<tr><td>FiveThirtyEight college majors</td><td>Median earnings by major category, or the share of graduates who are women. A standard data-journalism exercise.</td><td><a href="https://github.com/fivethirtyeight/data" rel="noopener noreferrer" target="_blank">FiveThirtyEight data</a><br /><a href="https://raw.githubusercontent.com/fivethirtyeight/data/master/college-majors/recent-grads.csv" rel="noopener noreferrer" target="_blank">recent-grads.csv</a></td></tr>
+</tbody></table></div>
+
+<h3>Massachusetts</h3>
+
+<p>State and regional files. Attleboro does not publish a city open-data portal; use the state catalog, then Census (below) when you want the city itself.</p>
+
+<div class="table-wrap"><table class="resource-table"><thead><tr><th>Dataset</th><th>A first question</th><th>Link</th></tr></thead><tbody>
+<tr><td>Massachusetts open data catalog</td><td>Search here before you hunt for a one-off spreadsheet. Download CSV when the dataset page offers it.</td><td><a href="https://data.mass.gov/" rel="noopener noreferrer" target="_blank">data.mass.gov</a></td></tr>
+<tr><td>MBTA ridership (Blue Book)</td><td>Which mode carries the most riders? Bus ridership by route is the more detailed file if the monthly totals feel too small.</td><td><a href="https://mbta-massdot.opendata.arcgis.com/" rel="noopener noreferrer" target="_blank">MBTA Blue Book portal</a><br /><a href="https://gis.data.mass.gov/datasets/8daf4a33925a4df59183f860826d29ee" rel="noopener noreferrer" target="_blank">Bus ridership by route and stop</a></td></tr>
+<tr><td>DESE school and district profiles</td><td>Enrollment or assessment results by district. Public summaries only — no student-level records.</td><td><a href="https://profiles.doe.mass.edu/" rel="noopener noreferrer" target="_blank">profiles.doe.mass.edu</a></td></tr>
+<tr><td>MassGIS</td><td>Counts of a layer you can actually total in a sheet: towns, open space, or protected land. Save the map for the heavy track.</td><td><a href="https://open-data-massgis.hub.arcgis.com/" rel="noopener noreferrer" target="_blank">MassGIS open data hub</a></td></tr>
+</tbody></table></div>
+
+<h3>Federal</h3>
+
+<p>National sources. Filter to Massachusetts, Bristol County, or Attleboro before you chart, or a national total will bury the local story. Several of these downloads are large — keep the columns you need and delete the rest.</p>
+
+<div class="table-wrap"><table class="resource-table"><thead><tr><th>Dataset</th><th>A first question</th><th>Link</th></tr></thead><tbody>
+<tr><td>Census profile — Massachusetts</td><td>Population, age, or housing for the state. Download a table from the profile; don’t copy numbers off the page by hand.</td><td><a href="https://data.census.gov/profile/Massachusetts?g=040XX00US25" rel="noopener noreferrer" target="_blank">Massachusetts profile</a></td></tr>
+<tr><td>Census profile — Attleboro city</td><td>The same measures for the library’s city. Compare Attleboro to the state only after both tables use the same year.</td><td><a href="https://data.census.gov/profile/Attleboro_city,_Massachusetts?g=160XX00US2502690" rel="noopener noreferrer" target="_blank">Attleboro city profile</a></td></tr>
+<tr><td>American Community Survey</td><td>Income, commute, or housing costs for a town or county. This is the table most local demographic stories actually use.</td><td><a href="https://data.census.gov/" rel="noopener noreferrer" target="_blank">data.census.gov</a></td></tr>
+<tr><td>CDC PLACES (county estimates)</td><td>One health measure across Massachusetts counties — a rate, not a count of patients. These are model-based estimates.</td><td><a href="https://data.cdc.gov/d/swc5-untb" rel="noopener noreferrer" target="_blank">PLACES county data</a></td></tr>
+<tr><td>NOAA Climate Data Online</td><td>Average high or rainy days by month for a station near Attleboro. Request a small date range so the CSV stays workable.</td><td><a href="https://www.ncdc.noaa.gov/cdo-web/" rel="noopener noreferrer" target="_blank">Climate Data Online</a></td></tr>
+<tr><td>College Scorecard</td><td>Completion or earnings for Massachusetts colleges. The institution file is a large zip — filter to MA after you import.</td><td><a href="https://collegescorecard.ed.gov/data/" rel="noopener noreferrer" target="_blank">College Scorecard data</a></td></tr>
+<tr><td>EPA outdoor air quality</td><td>A pollutant at one monitor, compared across years or sites. Download the smallest extract the site will give you.</td><td><a href="https://www.epa.gov/outdoor-air-quality-data" rel="noopener noreferrer" target="_blank">Outdoor air quality data</a></td></tr>
+<tr><td>BLS Local Area Unemployment</td><td>The unemployment rate for Massachusetts or the Providence-Warwick, RI-MA area (it includes Attleboro) over time. Use the data finder and export a table.</td><td><a href="https://www.bls.gov/lau/data.htm" rel="noopener noreferrer" target="_blank">LAUS databases</a></td></tr>
+<tr><td>Data.gov</td><td>The federal catalog, when the topic you want is not in the rows above.</td><td><a href="https://data.gov/" rel="noopener noreferrer" target="_blank">data.gov</a></td></tr>
+</tbody></table></div>
+
+<hr />
+
+<h2>Google Colab</h2>
+
+<p><a href="https://colab.research.google.com/" rel="noopener noreferrer" target="_blank">Google Colab</a> is the heavy-track option: a Jupyter notebook in the browser. Pandas and the plotting libraries are already installed. The same CSVs work here. If the notebook language is new, skim the <a href="#/tutorials/python">Python tutorial</a> for the syntax, then come back to the cells below.</p>
+
+<ol>
+  <li>Open Colab → <strong>File → New notebook</strong>. Name it after the question, not “Untitled.”</li>
+  <li>Upload a CSV with the folder icon, or pass a public <code>https://</code> URL to <code>read_csv</code>.</li>
+  <li>Run one cell at a time with Shift+Enter. A markdown cell is for the finding; a code cell is for the work.</li>
+</ol>
+
+<pre><code>import pandas as pd
+
+df = pd.read_csv("https://raw.githubusercontent.com/plotly/datasets/master/gapminderDataFiveYear.csv")
+df.head()
+df.describe(include="all")
+
+summary = df.groupby("continent", as_index=False)["lifeExp"].mean()
+summary.plot.bar(x="continent", y="lifeExp", legend=False)</code></pre>
+
+<p>The <a href="https://colab.research.google.com/notebooks/intro.ipynb" rel="noopener noreferrer" target="_blank">Colab welcome notebook</a> covers cells, files, and sharing.</p>
+
+<hr />
+
+<h2>Data analysis techniques</h2>
+
+<p>Do these in order. Stop when you can answer the question — you do not need every technique on one dataset.</p>
+
+<ol>
+  <li><strong>Ask one question first.</strong> “Which MBTA mode carries the most riders?” is a question. “Explore transit” is not.</li>
+  <li><strong>Inspect.</strong> How many rows? What are the column names and types? Sort and filter before you trust a total. In Sheets that is filters and a glance at the first screen of rows; in Colab it is <code>head</code>, <code>dtypes</code>, and <code>describe</code>.</li>
+  <li><strong>Clean.</strong> One fact per column. Drop or fill blank rows you cannot interpret. Watch for duplicates and for numbers stored as text (a <code>SUM</code> that ignores them). Penguins has blank measurements on purpose.</li>
+  <li><strong>Summarize.</strong> Count, sum, average, min, and max. These answer “how many” and “how much.”</li>
+  <li><strong>Group.</strong> Totals by category: continent, species, mode, county, year. Pivot table or <code>QUERY</code> in Sheets; <code>groupby</code> in pandas.</li>
+  <li><strong>Compare.</strong> Two groups, or this period versus last. Attleboro against Massachusetts only works when the year and the definition match.</li>
+  <li><strong>Use a rate when size differs.</strong> Per-capita, share of total, or per day. A bigger county will “win” a raw count even when the rate is lower. Titanic survival and CDC PLACES are both rate questions.</li>
+</ol>
+
+<p>A chart shows association. Say what the numbers show, and leave causes for a follow-up question. PLACES figures are modeled estimates, not a count of patients.</p>
+
+<hr />
+
+<h2>How to present the data</h2>
+
+<p>The presentation is part of the project. A correct table that nobody can read is unfinished.</p>
+
+<ul>
+  <li><strong>Title the chart with the finding</strong>, as a sentence: “Life expectancy rose in every continent in this table.” “Chart 1” and the column name are not titles.</li>
+  <li><strong>Match the chart to the question.</strong> Bar for categories. Line for change over time. Scatter when you are relating two numbers (Gapminder’s GDP and life expectancy). A pie only when there are a few slices that add to a whole.</li>
+  <li><strong>Label axes and units</strong> (years, dollars, rides, percent). Sort bars so the story is visible — usually largest to smallest, or chronological for time.</li>
+  <li><strong>Cite the source</strong> under the chart or in a notebook markdown cell: dataset name, who published it, and the date you downloaded it.</li>
+  <li><strong>Say one insight out loud</strong> — including one thing you did not expect. In Colab, write that sentence in a markdown cell above the plot. In Sheets, put it in a cell above the chart.</li>
+  <li><strong>Share the artifact</strong>, not a screenshot of a formula error. Sheets: Share → viewer link. Colab: Share → viewer link.</li>
+</ul>
 
 <hr />
 
 <h2>Light experience</h2>
 
-<p>Take a CSV of public data and produce a small set of clear charts. Prefer one dataset and three focused questions over a sprawling dashboard.</p>
+<p>In Google Sheets, load one dataset from the lists above and answer three focused questions. Present the best chart.</p>
 
 <h3>Project ideas</h3>
 
-<ol><li><strong>Transit schedules</strong> — Which routes run most often? Busiest hour of day? Weekend vs weekday.</li><li><strong>Park / recreation locations</strong> — Count by neighborhood or park type; simple bar or pie chart.</li><li><strong>Local weather history</strong> — Average high/low by month; rainy days per year; year-over-year comparison.</li><li><strong>Library circulation (if available)</strong> — Most checked-out genres, seasonal spikes, or branch comparisons.</li></ol>
+<ol>
+  <li><strong>Gapminder or Penguins</strong> — One grouped average and one comparison. Finish the sentence title before you touch colors.</li>
+  <li><strong>MBTA ridership</strong> — Which mode, or which bus route, carries the most riders? Weekday versus another day type if the file has it.</li>
+  <li><strong>Attleboro and Massachusetts (Census)</strong> — One measure, same year, city next to state. Say which is higher and by how much.</li>
+  <li><strong>NOAA station history</strong> — Average high by month, or rainy days per year, for a station near Attleboro.</li>
+</ol>
 
 <h3>Learning goals</h3>
 
-<ul><li>Loading and cleaning CSV data</li><li>Basic aggregation (group by, counts, averages)</li><li>Choosing the right chart for the question</li></ul>
-
-<h3>Resources</h3>
-
-<div class="table-wrap"><table class="resource-table"><thead><tr><th>Kind</th><th>Link</th></tr></thead><tbody><tr><td>Wikipedia — Open data</td><td><a href="https://en.wikipedia.org/wiki/Open_data" rel="noopener noreferrer" target="_blank">https://en.wikipedia.org/wiki/Open_data</a></td></tr><tr><td>Wikipedia — Data visualization</td><td><a href="https://en.wikipedia.org/wiki/Data_visualization" rel="noopener noreferrer" target="_blank">https://en.wikipedia.org/wiki/Data_visualization</a></td></tr><tr><td>Wikipedia — CSV</td><td><a href="https://en.wikipedia.org/wiki/Comma-separated_values" rel="noopener noreferrer" target="_blank">https://en.wikipedia.org/wiki/Comma-separated_values</a></td></tr><tr><td>Pandas getting started</td><td><a href="https://pandas.pydata.org/docs/getting_started/index.html" rel="noopener noreferrer" target="_blank">https://pandas.pydata.org/docs/getting_started/index.html</a></td></tr><tr><td>Matplotlib tutorials</td><td><a href="https://matplotlib.org/stable/tutorials/index.html" rel="noopener noreferrer" target="_blank">https://matplotlib.org/stable/tutorials/index.html</a></td></tr><tr><td>Seaborn tutorial</td><td><a href="https://seaborn.pydata.org/tutorial.html" rel="noopener noreferrer" target="_blank">https://seaborn.pydata.org/tutorial.html</a></td></tr><tr><td>Data.gov</td><td><a href="https://data.gov/" rel="noopener noreferrer" target="_blank">https://data.gov/</a></td></tr><tr><td>Google Dataset Search</td><td><a href="https://datasetsearch.research.google.com/" rel="noopener noreferrer" target="_blank">https://datasetsearch.research.google.com/</a></td></tr><tr><td>NOAA Climate Data Online</td><td><a href="https://www.ncdc.noaa.gov/cdo-web/" rel="noopener noreferrer" target="_blank">https://www.ncdc.noaa.gov/cdo-web/</a></td></tr><tr><td>OpenWeatherMap API (current/forecast)</td><td><a href="https://openweathermap.org/api" rel="noopener noreferrer" target="_blank">https://openweathermap.org/api</a></td></tr></tbody></table></div>
+<ul>
+  <li>Loading a CSV with Import or <code>IMPORTDATA</code></li>
+  <li>Aggregation: filters, <code>COUNTIF</code> / <code>AVERAGE</code>, a pivot table, or <code>QUERY</code></li>
+  <li>Choosing the chart and writing a sentence title</li>
+</ul>
 
 <hr />
 
 <h2>Heavy experience</h2>
 
-<p>Build an interactive map or dashboard that lets someone explore local data over space and/or time.</p>
+<p>Use Google Colab on a Massachusetts or federal file: a grouped comparison, a rate, and a short written finding next to the chart. Stretch into an interactive map only after the table and the sentence are solid.</p>
 
 <h3>Project ideas</h3>
 
-<ol><li><strong>Crime / safety map</strong> — Points or heatmaps over neighborhoods; filters by year or category (use official open data only; handle sensitivity carefully).</li><li><strong>Tree canopy / green space</strong> — Choropleth or markers showing coverage by area.</li><li><strong>Historical census</strong> — Population, age, or housing over decades on a map or animated timeline.</li><li><strong>Transit accessibility</strong> — Walk distance to nearest stop; coverage gaps.</li><li><strong>Air quality or weather stations</strong> — Live or historical readings plotted on a map.</li></ol>
+<ol>
+  <li><strong>CDC PLACES</strong> — One measure across Massachusetts counties. Label it as a model-based rate.</li>
+  <li><strong>College Scorecard</strong> — Massachusetts institutions only. Completion or earnings, with the school count visible so a single campus doesn’t look like a statewide fact.</li>
+  <li><strong>Census over time</strong> — Population, age, or housing for Attleboro or Bristol County, with the change called out in the title.</li>
+  <li><strong>MassGIS or transit</strong> — A bar comparison first. A choropleth only if you still have time.</li>
+  <li><strong>Air quality</strong> — EPA monitor readings compared across sites or years.</li>
+</ol>
 
 <h3>Learning goals</h3>
 
-<ul><li>Joining tabular data to geography (lat/lon or boundaries)</li><li>Interactive filters and tooltips</li><li>Deploying a small app others can open in a browser</li></ul>
+<ul>
+  <li><code>groupby</code>, a rate column, and a labeled matplotlib or seaborn chart in Colab</li>
+  <li>A markdown cell that states the finding, the source, and one caveat</li>
+  <li>Optional: joining a table to lat/lon and a simple map</li>
+</ul>
 
-<h3>Resources</h3>
+<h3>Map resources</h3>
 
-<div class="table-wrap"><table class="resource-table"><thead><tr><th>Kind</th><th>Link</th></tr></thead><tbody><tr><td>Wikipedia — Geographic information system</td><td><a href="https://en.wikipedia.org/wiki/Geographic_information_system" rel="noopener noreferrer" target="_blank">https://en.wikipedia.org/wiki/Geographic_information_system</a></td></tr><tr><td>Wikipedia — Choropleth map</td><td><a href="https://en.wikipedia.org/wiki/Choropleth_map" rel="noopener noreferrer" target="_blank">https://en.wikipedia.org/wiki/Choropleth_map</a></td></tr><tr><td>Leaflet.js docs</td><td><a href="https://leafletjs.com/reference.html" rel="noopener noreferrer" target="_blank">https://leafletjs.com/reference.html</a></td></tr><tr><td>Leaflet quick start</td><td><a href="https://leafletjs.com/examples/quick-start/" rel="noopener noreferrer" target="_blank">https://leafletjs.com/examples/quick-start/</a></td></tr><tr><td>Streamlit docs</td><td><a href="https://docs.streamlit.io/" rel="noopener noreferrer" target="_blank">https://docs.streamlit.io/</a></td></tr><tr><td>Streamlit — mapping</td><td><a href="https://docs.streamlit.io/develop/api-reference/charts/st.map" rel="noopener noreferrer" target="_blank">https://docs.streamlit.io/develop/api-reference/charts/st.map</a></td></tr><tr><td>Folium (Python maps)</td><td><a href="https://python-visualization.github.io/folium/latest/" rel="noopener noreferrer" target="_blank">https://python-visualization.github.io/folium/latest/</a></td></tr><tr><td>US Census Bureau API</td><td><a href="https://www.census.gov/data/developers/guidance/api-user-guide.html" rel="noopener noreferrer" target="_blank">https://www.census.gov/data/developers/guidance/api-user-guide.html</a></td></tr><tr><td>Census data portal</td><td><a href="https://data.census.gov/" rel="noopener noreferrer" target="_blank">https://data.census.gov/</a></td></tr><tr><td>OpenStreetMap</td><td><a href="https://www.openstreetmap.org/" rel="noopener noreferrer" target="_blank">https://www.openstreetmap.org/</a></td></tr><tr><td>Overpass API (OSM queries)</td><td><a href="https://wiki.openstreetmap.org/wiki/Overpass_API" rel="noopener noreferrer" target="_blank">https://wiki.openstreetmap.org/wiki/Overpass_API</a></td></tr><tr><td>GeoJSON format</td><td><a href="https://geojson.org/" rel="noopener noreferrer" target="_blank">https://geojson.org/</a></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="resource-table"><thead><tr><th>Kind</th><th>Link</th></tr></thead><tbody>
+<tr><td>Wikipedia — Geographic information system</td><td><a href="https://en.wikipedia.org/wiki/Geographic_information_system" rel="noopener noreferrer" target="_blank">https://en.wikipedia.org/wiki/Geographic_information_system</a></td></tr>
+<tr><td>Wikipedia — Choropleth map</td><td><a href="https://en.wikipedia.org/wiki/Choropleth_map" rel="noopener noreferrer" target="_blank">https://en.wikipedia.org/wiki/Choropleth_map</a></td></tr>
+<tr><td>Folium (Python maps)</td><td><a href="https://python-visualization.github.io/folium/latest/" rel="noopener noreferrer" target="_blank">https://python-visualization.github.io/folium/latest/</a></td></tr>
+<tr><td>Leaflet quick start</td><td><a href="https://leafletjs.com/examples/quick-start/" rel="noopener noreferrer" target="_blank">https://leafletjs.com/examples/quick-start/</a></td></tr>
+<tr><td>GeoJSON format</td><td><a href="https://geojson.org/" rel="noopener noreferrer" target="_blank">https://geojson.org/</a></td></tr>
+<tr><td>US Census Bureau API</td><td><a href="https://www.census.gov/data/developers/guidance/api-user-guide.html" rel="noopener noreferrer" target="_blank">https://www.census.gov/data/developers/guidance/api-user-guide.html</a></td></tr>
+<tr><td>OpenStreetMap</td><td><a href="https://www.openstreetmap.org/" rel="noopener noreferrer" target="_blank">https://www.openstreetmap.org/</a></td></tr>
+</tbody></table></div>
 
 <hr />
 
-<h2>Finding local data</h2>
+<h2>Resources</h2>
 
-<ol><li>Search <code>[your city] open data portal</code>.</li><li>Check state GIS / DOT sites for transit and parks.</li><li>Fall back to national sources (Census, NOAA, Data.gov) filtered to your area.</li><li>Document the source and license on your chart or README.</li></ol>
+<p>On this site: the <a href="#/tutorials/google-sheets">Google Sheets tutorial</a> (formulas, filters, <code>QUERY</code>, and chart titles) and the <a href="#/tutorials/python">Python tutorial</a> (syntax for Colab cells).</p>
 
-<h3>Suggested session flow</h3>
+<div class="table-wrap"><table class="resource-table"><thead><tr><th>Kind</th><th>Link</th></tr></thead><tbody>
+<tr><td>Google Sheets</td><td><a href="https://sheets.google.com/" rel="noopener noreferrer" target="_blank">https://sheets.google.com/</a></td></tr>
+<tr><td>Sheets — pivot tables</td><td><a href="https://support.google.com/docs/answer/1272900" rel="noopener noreferrer" target="_blank">https://support.google.com/docs/answer/1272900</a></td></tr>
+<tr><td>Sheets — IMPORTDATA</td><td><a href="https://support.google.com/docs/answer/3093335" rel="noopener noreferrer" target="_blank">https://support.google.com/docs/answer/3093335</a></td></tr>
+<tr><td>Google Colab</td><td><a href="https://colab.research.google.com/" rel="noopener noreferrer" target="_blank">https://colab.research.google.com/</a></td></tr>
+<tr><td>Colab welcome notebook</td><td><a href="https://colab.research.google.com/notebooks/intro.ipynb" rel="noopener noreferrer" target="_blank">https://colab.research.google.com/notebooks/intro.ipynb</a></td></tr>
+<tr><td>Wikipedia — Open data</td><td><a href="https://en.wikipedia.org/wiki/Open_data" rel="noopener noreferrer" target="_blank">https://en.wikipedia.org/wiki/Open_data</a></td></tr>
+<tr><td>Wikipedia — Data visualization</td><td><a href="https://en.wikipedia.org/wiki/Data_visualization" rel="noopener noreferrer" target="_blank">https://en.wikipedia.org/wiki/Data_visualization</a></td></tr>
+<tr><td>Wikipedia — CSV</td><td><a href="https://en.wikipedia.org/wiki/Comma-separated_values" rel="noopener noreferrer" target="_blank">https://en.wikipedia.org/wiki/Comma-separated_values</a></td></tr>
+<tr><td>Pandas getting started</td><td><a href="https://pandas.pydata.org/docs/getting_started/index.html" rel="noopener noreferrer" target="_blank">https://pandas.pydata.org/docs/getting_started/index.html</a></td></tr>
+<tr><td>Pandas — groupby</td><td><a href="https://pandas.pydata.org/docs/user_guide/groupby.html" rel="noopener noreferrer" target="_blank">https://pandas.pydata.org/docs/user_guide/groupby.html</a></td></tr>
+<tr><td>Matplotlib tutorials</td><td><a href="https://matplotlib.org/stable/tutorials/index.html" rel="noopener noreferrer" target="_blank">https://matplotlib.org/stable/tutorials/index.html</a></td></tr>
+<tr><td>Seaborn tutorial</td><td><a href="https://seaborn.pydata.org/tutorial.html" rel="noopener noreferrer" target="_blank">https://seaborn.pydata.org/tutorial.html</a></td></tr>
+<tr><td>Google Dataset Search</td><td><a href="https://datasetsearch.research.google.com/" rel="noopener noreferrer" target="_blank">https://datasetsearch.research.google.com/</a></td></tr>
+</tbody></table></div>
 
-<ol><li>Agree on one question the charts should answer.</li><li>Download or fetch a small clean dataset (or a sample if APIs are slow).</li><li>Plot first, polish labels and colors second.</li><li>Share: one insight you didn’t expect from the data.</li></ol>
+<hr />
+
+<h2>Suggested session flow</h2>
+
+<ol>
+  <li>Agree on one question the chart should answer, and pick the matching dataset above.</li>
+  <li>Import a small CSV. If the federal file is huge, keep one geography and a few columns.</li>
+  <li>Clean, then summarize. Plot only after the summary number looks right.</li>
+  <li>Write the finding as the chart title. Share one insight you did not expect, and name the source.</li>
+</ol>

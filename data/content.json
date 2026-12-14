@@ -40,10 +40,10 @@
       "slug": "data-for-good",
       "title": "Data for Good",
       "theme": "Local open data",
-      "summary": "Turn public datasets into charts, maps, and civic questions about the places we live.",
-      "lede": "Prefer one dataset and a few focused questions over a sprawling dashboard.",
-      "bannerTitle": "Visualizing local info",
-      "bannerText": "Transit, parks, weather, census \u2014 tell a clear story with open data.",
+      "summary": "Analyze a public dataset in Google Sheets or Colab, then present the finding in a chart people can read.",
+      "lede": "This session\u2019s goal. One public dataset in Google Sheets or Colab, a few analysis steps, and a chart that states what you found.",
+      "bannerTitle": "Sheets, Colab, and a clear chart",
+      "bannerText": "Analyze one public dataset in Google Sheets or Colab, then present the finding so someone else can read it.",
       "sourcePath": "content/themes/data-for-good.html"
     },
     {
@@ -229,7 +229,7 @@
       "title": "Google Sheets",
       "level": "Tools",
       "summary": "Spreadsheets in the browser: formulas, filters, charts, and sharing for library and everyday work.",
-      "lede": "This session\u2019s goal. Agenda opens with a terminal refresher, then rows, formulas, and a sheet you can share.",
+      "lede": "Last session\u2019s focus. Formulas, filters, charts, and a sheet you can share \u2014 the refresher at the start of Data for Good.",
       "sourcePath": "content/tutorials/google-sheets.html"
     }
   ]

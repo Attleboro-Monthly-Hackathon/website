@@ -38,8 +38,8 @@
   },
   "motd": {
     "enabled": true,
-    "text": "This session: Google Sheets — start with a terminal refresher, then build a useful spreadsheet",
-    "href": "#/tutorials/google-sheets",
+    "text": "This session: Data for Good — analyze a public dataset in Google Sheets or Colab, then present what you found",
+    "href": "#/themes/data-for-good",
     "linkLabel": "Open the agenda"
   },
   "libcalCid": "21308",
